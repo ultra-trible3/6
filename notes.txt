@@ -1,0 +1,54 @@
+                 ┌─────────────────────────────┐
+                 │        الجهاز PC            │
+                 │     IP: 127.0.0.1           │
+                 │  CPU + RAM (1 جهاز)         │
+                 └─────────────┬───────────────┘
+                               │
+                               ▼
+                 ┌─────────────────────────────┐
+                 │      Master Process         │
+                 │   Node.js Cluster Primary    │
+                 │   Port: 8080 (shared)       │
+                 └─────────────┬───────────────┘
+                               │
+      ┌───────────────┬───────────────┬───────────────┬───────────────┐
+      ▼               ▼               ▼               ▼
+┌─────────────┐ ┌─────────────┐ ┌─────────────┐ ┌─────────────┐
+│ Worker 1    │ │ Worker 2    │ │ Worker 3    │ │ Worker 4    │
+│ PID 21340   │ │ PID 6884    │ │ PID 14956   │ │ PID 14948   │
+│ IP: 127.0.0.1 │ │ IP: 127.0.0.1 │ │ IP: 127.0.0.1 │ │ IP: 127.0.0.1 │
+│ Port: 8080  │ │ Port: 8080  │ │ Port: 8080  │ │ Port: 8080  │
+│ handles req │ │ handles req │ │ handles req │ │ handles req │
+└─────────────┘ └─────────────┘ └─────────────┘ └─────────────┘
+
+        ↑                   ↑                   ↑                   ↑
+        │                   │                   │                   │
+   Client Requests   Client Requests    Client Requests    Client Requests
+       (from 192.168.1.10, 192.168.1.11, etc.)
+        │                   │                   │                   │
+        └───────────────────┴───────────────────┴───────────────────┘
+                        Node.js Load Balancer
+                        (Master Process distributes requests)
+
+🔹 شرح المخطط
+Master Process:
+يدير كل الـ Workers
+يوزع الطلبات بين الـ Workers
+Workers:
+كل Worker مرتبط بـ CPU Core مختلف
+جميعهم يستمعون على نفس Port (8080)
+هذا يحقق استغلال كامل لكل النوى
+العملاء:
+يرسلون طلبات HTTP → يصلون لـ IP الجهاز و Port 8080
+Master يقوم بـ Load Balancing داخلي بين الـ Workers
+
+💡 النتيجة:
+
+الآن كل Core في جهازك يعمل Worker مستقل
+الطلبات موزعة بالتساوي تقريبًا → أفضل أداء ممكن على جهاز واحد
+إذا أردت توزيع على أجهزة متعددة → تحتاج Nginx أو أي Load Balancer خارجي
+
+
+netstat -ano | findstr :8080 
+taskkill /PID 4136 /F
+

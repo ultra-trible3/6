@@ -1,0 +1,1 @@
+{"version":3,"file":"server-schema.d.ts","sourceRoot":"","sources":["../src/server-schema.ts"],"names":[],"mappings":"AACA,OAAO,EAAC,CAAC,EAAC,MAAM,KAAK,CAAC;AAEtB,eAAO,MAAM,mBAAmB;;;;;;;iBAK9B,CAAA;AAEF,eAAO,MAAM,wBAAwB;;;;;;;iBAInC,CAAA;AAGF,MAAM,MAAM,iBAAiB,GAAG,CAAC,CAAC,KAAK,CAAC,OAAO,mBAAmB,CAAC,CAAA;AACnE,MAAM,MAAM,sBAAsB,GAAG,CAAC,CAAC,KAAK,CAAC,OAAO,wBAAwB,CAAC,CAAA"}
